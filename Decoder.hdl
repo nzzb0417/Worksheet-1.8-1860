@@ -1,122 +1,13 @@
 // Abdimalik Hussein 202028878
 CHIP Decoder {
-    IN in[4];
+    IN  in[4];
     OUT a, b, c, d, e, f, g;
     PARTS:
-    Not(in=in[3], out=n3);
-    Not(in=in[2], out=n2);
-    Not(in=in[1], out=n1);
-    Not(in=in[0], out=n0);
-
-    // ----- segment a -----
-    // a = (~d & ~c & ~b & ~a)   // 0
-    //   | (~d & ~c &  b &  a)   // 1
-    //   | ( d & ~c & ~b &  a)   // 2
-    //   | ( d &  c & ~b &  a)   // 3
-    //   | ( d &  c &  b & ~a)   // 4
-    And(a=n3, b=n2, c=n1, d=n0, out=t0);
-    And(a=n3, b=n2, c= in[1], d= in[0], out=t1);
-    And(a= in[3], b=n2, c=n1, d= in[0], out=t2);
-    And(a= in[3], b= in[2], c=n1, d= in[0], out=t3);
-    And(a= in[3], b= in[2], c= in[1], d=n0, out=t4);
-    Or(a=t0, b=t1, c=t2, d=t3, out=u0);
-    Or(a=u0, b=t4, out=a);
-
-    // ----- segment b -----
-    // b = (~d & ~c & ~b & ~a)   // 0
-    //   | (~d &  c & ~b &  a)   // 2
-    //   | ( d & ~c &  b & ~a)   // 3
-    //   | ( d &  c & ~b &  a)   // 4
-    //   | ( d &  c &  b & ~a)   // 5
-    And(a=n3, b=n2, c=n1, d=n0, out=v0);
-    And(a=n3, b= in[2], c=n1, d= in[0], out=v1);
-    And(a= in[3], b=n2, c= in[1], d=n0, out=v2);
-    And(a= in[3], b= in[2], c=n1, d= in[0], out=v3);
-    And(a= in[3], b= in[2], c= in[1], d=n0, out=v4);
-    Or(a=v0, b=v1, c=v2, out=w0);
-    Or(a=w0, b=v3, out=w1);
-    Or(a=w1, b=v4, out=b);
-
-    //  segment c
-    // c = (~d & ~c & ~b & ~a)   // 0
-    //   | (~d & ~c &  b &  a)   // 1
-    //   | (~d &  c & ~b & ~a)   // 2
-    //   | ( d & ~c & ~b &  a)   // 3
-    //   | ( d &  c &  b &  a)   // 6
-    And(a=n3, b=n2, c=n1, d=n0, out=x0);
-    And(a=n3, b=n2, c= in[1], d= in[0], out=x1);
-    And(a=n3, b= in[2], c=n1, d=n0, out=x2);
-    And(a= in[3], b=n2, c=n1, d= in[0], out=x3);
-    And(a= in[3], b= in[2], c= in[1], d= in[0], out=x4);
-    Or(a=x0, b=x1, out=y0);
-    Or(a=y0, b=x2, out=y1);
-    Or(a=y1, b=x3, out=y2);
-    Or(a=y2, b=x4, out=c);
-
-    // segment d 
-    // d = (~d & ~c & ~b & ~a)   // 0
-    //   | (~d & ~c &  b &  a)   // 1
-    //   | ( d & ~c & ~b & ~a)   // 3
-    //   | ( d & ~c &  b &  a)   // 4
-    //   | ( d &  c & ~b & ~a)   // 5
-    And(a=n3, b=n2, c=n1, d=n0, out=z0);
-    And(a=n3, b=n2, c= in[1], d= in[0], out=z1);
-    And(a= in[3], b=n2, c=n1, d=n0, out=z2);
-    And(a= in[3], b=n2, c= in[1], d= in[0], out=z3);
-    And(a= in[3], b= in[2], c=n1, d=n0, out=z4);
-    Or(a=z0, b=z1, out=aa0);
-    Or(a=aa0, b=z2, out=aa1);
-    Or(a=aa1, b=z3, out=aa2);
-    Or(a=aa2, b=z4, out=d);
-
-    // segment e
-    // e = (~d & ~c & ~b & ~a)   // 0
-    //   | (~d & ~c &  b & ~a)   // 1
-    //   | (~d &  c & ~b & ~a)   // 2
-    //   | ( d & ~c &  b &  a)   // 4
-    //   | ( d &  c & ~b & ~a)   // 5
-    And(a=n3, b=n2, c=n1, d=n0, out=bb0);
-    And(a=n3, b=n2, c= in[1], d=n0, out=bb1);
-    And(a=n3, b= in[2], c=n1, d=n0, out=bb2);
-    And(a= in[3], b=n2, c= in[1], d= in[0], out=bb3);
-    And(a= in[3], b= in[2], c=n1, d=n0, out=bb4);
-    Or(a=bb0, b=bb1, out=cc0);
-    Or(a=cc0, b=bb2, out=cc1);
-    Or(a=cc1, b=bb3, out=cc2);
-    Or(a=cc2, b=bb4, out=e);
-
-    // segment f 
-    // f = (~d & ~c & ~b & ~a)   // 0
-    //   | (~d & ~c & ~b &  a)   // 1
-    //   | ( d & ~c & ~b &  a)   // 3
-    //   | ( d & ~c &  b & ~a)   // 4
-    //   | ( d &  c & ~b & ~a)   // 5
-    And(a=n3, b=n2, c=n1, d=n0, out=dd0);
-    And(a=n3, b=n2, c=n1, d= in[0], out=dd1);
-    And(a= in[3], b=n2, c=n1, d= in[0], out=dd2);
-    And(a= in[3], b=n2, c= in[1], d=n0, out=dd3);
-    And(a= in[3], b= in[2], c=n1, d=n0, out=dd4);
-    Or(a=dd0, b=dd1, out=ee0);
-    Or(a=ee0, b=dd2, out=ee1);
-    Or(a=ee1, b=dd3, out=ee2);
-    Or(a=ee2, b=dd4, out=f);
-
-    // segment g 
-    // g = (~d & ~c & ~b & ~a)   // 0
-    //   | ( d & ~c & ~b & ~a)   // 3
-    //   | ( d & ~c &  b &  a)   // 4
-    //   | ( d &  c & ~b & ~a)   // 5
-    //   | ( d &  c &  b &  a)   // 6
-    And(a=n3, b=n2, c=n1, d=n0, out=ff0);
-    And(a= in[3], b=n2, c=n1, d=n0, out=ff1);
-    And(a= in[3], b=n2, c= in[1], d= in[0], out=ff2);
-    And(a= in[3], b= in[2], c=n1, d=n0, out=ff3);
-    And(a= in[3], b= in[2], c= in[1], d= in[0], out=ff4);
-    Or(a=ff0, b=ff1, out=gg0);
-    Or(a=gg0, b=ff2, out=gg1);
-    Or(a=gg1, b=ff3, out=gg2);
-    Or(a=gg2, b=ff4, out=g);
+    DecoderSegmentA(in=in, a=a);
+    DecoderSegmentB(in=in, b=b);
+    DecoderSegmentC(in=in, c=c);
+    DecoderSegmentD(in=in, d=d);
+    DecoderSegmentE(in=in, e=e);
+    DecoderSegmentF(in=in, f=f);
+    DecoderSegmentG(in=in, g=g);
 }
-//Assisted by TurboAI
-
-//Usage: Connect the 4‑bit output of a counter (e.g., CounterDec) to `in`. The seven outputs drive the segments of a standard display.
