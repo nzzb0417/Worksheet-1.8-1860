@@ -1,0 +1,10 @@
+CHIP DisplayCounter {
+    IN dec, reset;
+    OUT a, b, c, d, e, f, g;
+    PARTS:
+    // 4‑bit down‑counter (produces binary count 9→0)
+    CounterDec(dec=dec, reset=reset, out=count[4]);
+
+    // 7‑segment decoder from Week 7
+    Decoder(in=count, a=a, b=b, c=c, d=d, e=e, f=f, g=g);
+}
