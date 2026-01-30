@@ -1,0 +1,24 @@
+// Abdimalik Hussein 202028878
+CHIP CounterDec {
+    IN dec, reset;
+    OUT out[4];
+    PARTS:
+    Register(in=next[4], load=dec, out=out);
+
+    Mux16(a=zero16, b=out16, sel=reset, out=loadVal);
+    Zero16(out=zero16);
+
+    // Build a 16‑bit version of the current count:
+    // out[4] → lower 4 bits, upper bits = 0
+    Concat4to16(in=out, out=out16);
+
+    Dec16(in=out16, out=dec16);
+
+    // 9 as a 16‑bit constant: 0000 0000 0000 1001
+    Constant16(value=9, out=const9);
+    Mux16(a=dec16, b=const9, sel=reset, out=next16);
+
+    // Extract bits 0‑3 from next16
+    // (Assume a chip `Slice4` that takes bits 0‑3)
+    Slice4(in=next16, out=next);
+}
